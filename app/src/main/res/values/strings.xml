@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">WhisperKey</string>
+    <string name="ime_name">WhisperKey Voice Keyboard</string>
+    <string name="subtype_voice">Voice</string>
+</resources>
