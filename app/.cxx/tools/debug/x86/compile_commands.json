@@ -1,0 +1,7 @@
+[
+{
+  "directory": "C:/Users/Noah/StudioProjects/Whisper-transcription/app/.cxx/Debug/39633t4o/x86",
+  "command": "C:\\Users\\Noah\\AppData\\Local\\Android\\Sdk\\ndk\\25.1.8937393\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android26 --sysroot=C:/Users/Noah/AppData/Local/Android/Sdk/ndk/25.1.8937393/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dwhisperkey_EXPORTS -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -o CMakeFiles\\whisperkey.dir\\whisper-jni.cpp.o -c C:\\Users\\Noah\\StudioProjects\\Whisper-transcription\\app\\src\\main\\cpp\\whisper-jni.cpp",
+  "file": "C:\\Users\\Noah\\StudioProjects\\Whisper-transcription\\app\\src\\main\\cpp\\whisper-jni.cpp"
+}
+]

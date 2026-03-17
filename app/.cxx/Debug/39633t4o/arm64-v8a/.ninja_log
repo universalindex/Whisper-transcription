@@ -1,0 +1,5 @@
+# ninja log v5
+0	66	7954909453702451	CMakeFiles/whisperkey.dir/whisper-jni.cpp.o	b6523a202fd1a1d8
+68	205	7954909455028918	C:/Users/Noah/StudioProjects/Whisper-transcription/app/build/intermediates/cxx/Debug/39633t4o/obj/arm64-v8a/libwhisperkey.so	a354191faf8996b2
+1	291	7954941523787526	CMakeFiles/whisperkey.dir/whisper-jni.cpp.o	b6523a202fd1a1d8
+292	479	7954941525603620	C:/Users/Noah/StudioProjects/Whisper-transcription/app/build/intermediates/cxx/Debug/39633t4o/obj/arm64-v8a/libwhisperkey.so	a354191faf8996b2

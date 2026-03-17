@@ -1,0 +1,3 @@
+C:/Users/Noah/StudioProjects/Whisper-transcription/app/.cxx/Debug/39633t4o/x86/CMakeFiles/whisperkey.dir
+C:/Users/Noah/StudioProjects/Whisper-transcription/app/.cxx/Debug/39633t4o/x86/CMakeFiles/edit_cache.dir
+C:/Users/Noah/StudioProjects/Whisper-transcription/app/.cxx/Debug/39633t4o/x86/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,2 @@
+ninja: Entering directory `C:\Users\Noah\StudioProjects\Whisper-transcription\app\.cxx\Debug\39633t4o\x86_64'
+ninja: no work to do.

@@ -1,0 +1,3 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: C:/Users/Noah/StudioProjects/Whisper-transcription/app/.cxx/Debug/39633t4o/x86
