@@ -1,42 +1,104 @@
-package com.example.whisperkey // Keep your actual package name
+package com.example.whisperkey
 
 import android.inputmethodservice.InputMethodService
 import android.view.View
-import android.widget.Button
-import android.widget.LinearLayout
+import android.widget.ImageButton
+import android.widget.ProgressBar
+import android.widget.TextView
+import android.widget.FrameLayout
+import android.view.ViewGroup
+import com.example.whisperkey.audio.AudioRecorder
 
 /**
- * WhisperKey Service
- * Learning Goal: Using InputConnection to modify text in other apps.
+ * WhisperKey Service: The Orchestrator
  */
 class WhisperKeyService : InputMethodService() {
 
+    private lateinit var audioRecorder: AudioRecorder
+    private var isRecording = false
+    
+    private var keyboardView: View? = null // Made keyboardView a member variable
+    private var micButton: ImageButton? = null
+    private var loader: ProgressBar? = null
+    private var statusText: TextView? = null // This refers to R.id.keyboardStatus
+
+    override fun onCreate() {
+        super.onCreate()
+        audioRecorder = AudioRecorder()
+    }
+
     override fun onCreateInputView(): View {
-        // 1. Create a simple container to hold our button
-        val layout = LinearLayout(this)
+        // 1. Inflate our custom XML (The "Inner Doll")
+        val inflatedView = layoutInflater.inflate(R.layout.keyboard_layout, null)
+        keyboardView = inflatedView // Assign to member variable
+        
+        // 2. Fetch our desired height from dimens.xml (400dp)
+        val desiredHeight = resources.getDimensionPixelSize(R.dimen.keyboard_height)
+        
+        // 3. THE FIX: Force the view to be AT LEAST this tall. 
+        // This makes the view push outward, forcing the hidden OS containers to expand to fit it.
+        keyboardView?.minimumHeight = desiredHeight
 
-        // 2. Create the "Magic" button
-        val transformButton = Button(this).apply {
-            text = "SCAN & SWAP"
+        // 4. We still apply LayoutParams so the view knows to fill the width of the screen.
+        // The Keyboard framework uses a FrameLayout internally, so we use FrameLayout.LayoutParams.
+        keyboardView?.layoutParams = FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            desiredHeight
+        )
 
-            setOnClickListener {
-                // 'currentInputConnection' is our bridge to the text field you are typing in
-                val ic = currentInputConnection ?: return@setOnClickListener
+        micButton = keyboardView?.findViewById(R.id.micButton)
+        loader = keyboardView?.findViewById(R.id.processingLoader)
+        statusText = keyboardView?.findViewById(R.id.keyboardStatus)
 
-                // Peek at the last 5 characters before the cursor
-                val lastFive = ic.getTextBeforeCursor(5, 0).toString()
+        // WHY: Set the top TextView (statusText) to "WhisperKey" once here.
+        // Since we're removing subsequent updates, this will make it static.
+        statusText?.text = "WhisperKey"
 
-                // If the user typed "Apple" (case insensitive)
-                if (lastFive.equals("Apple", ignoreCase = true)) {
-                    // Delete the 5 letters of "Apple"
-                    ic.deleteSurroundingText(5, 0)
-                    // Insert the emoji
-                    ic.commitText("🍎", 1)
-                }
-            }
+        micButton?.setOnClickListener {
+            if (isRecording) stopRecording() else startRecording()
         }
 
-        layout.addView(transformButton)
-        return layout
+        return keyboardView!! // Return the inflated view
+    }
+
+    /**
+     * By returning false, we prevent the keyboard from extracting the whole screen in landscape mode.
+     */
+    override fun onEvaluateFullscreenMode(): Boolean = false
+
+    private fun startRecording() {
+        isRecording = true
+        val currentStatusMessage = "LISTENING..."
+        // Removed: statusText?.text = currentStatusMessage (to keep it static)
+        // Find instructionText and update its text directly using the member keyboardView
+        keyboardView?.findViewById<TextView>(R.id.instructionText)?.text = currentStatusMessage
+        loader?.visibility = View.GONE
+        micButton?.visibility = View.VISIBLE
+        audioRecorder.start()
+    }
+
+    private fun stopRecording() {
+        isRecording = false
+        val currentStatusMessage = "THINKING..."
+        // Removed: statusText?.text = currentStatusMessage (to keep it static)
+        // Find instructionText and update its text directly using the member keyboardView
+        keyboardView?.findViewById<TextView>(R.id.instructionText)?.text = currentStatusMessage
+        micButton?.visibility = View.GONE
+        loader?.visibility = View.VISIBLE
+        audioRecorder.stop()
+        
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+            finishProcessing()
+        }, 2000)
+    }
+
+    private fun finishProcessing() {
+        val currentStatusMessage = "WHISPER READY"
+        // Removed: statusText?.text = currentStatusMessage (to keep it static)
+        // Find instructionText and update its text directly using the member keyboardView
+        keyboardView?.findViewById<TextView>(R.id.instructionText)?.text = currentStatusMessage
+        loader?.visibility = View.GONE
+        micButton?.visibility = View.VISIBLE
+        currentInputConnection?.commitText("Voice captured!", 1)
     }
 }

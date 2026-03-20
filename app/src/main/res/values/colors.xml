@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Dark Mode Theme Palette -->
+    <color name="whisper_primary">#FF6200EE</color> <!-- Keep purple but brighter for contrast -->
+    <color name="whisper_accent">#80DEEA</color>  <!-- Lighter Cyan (better for Dark Mode than Navy) -->
+
+    <color name="gray_text">#99FFFFFF</color> <!-- 60% white (better readability on black) -->
+    <color name="white_high_emphasis">#DEFFFFFF</color> <!-- 87% white -->
+    <color name="white_medium_emphasis">#B3FFFFFF</color> <!-- 54% white -->
+
+    <color name="background_black">#FF121212</color> <!-- Standard Material Dark Gray-Black -->
+</resources>

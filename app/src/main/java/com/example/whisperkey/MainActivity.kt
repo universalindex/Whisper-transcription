@@ -4,7 +4,6 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
@@ -14,38 +13,32 @@ import androidx.core.content.ContextCompat
  * MainActivity: The "Setup" screen for WhisperKey.
  * 
  * WHY:
- * 1. Services (Keyboards) cannot show permission dialogs.
- * 2. We use this Activity to ask the user for "RECORD_AUDIO" permission once.
+ * 1. Logic vs UI: We now use activity_main.xml to define the "Face" (UI).
+ * 2. This Kotlin file handles the "Brain" (Logic).
  */
 class MainActivity : AppCompatActivity() {
 
     private val RECORD_AUDIO_REQUEST_CODE = 101
-    private lateinit var statusTextView: TextView
+    
+    // We'll use these to interact with the UI elements defined in XML
+    private lateinit var statusText: TextView
+    private lateinit var permissionButton: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        val layout = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(50, 50, 50, 50)
-        }
-
-        statusTextView = TextView(this).apply {
-            textSize = 24f
-        }
-        layout.addView(statusTextView)
-
-        val permissionButton = Button(this).apply {
-            text = "Grant Microphone Permission"
-            setOnClickListener {
-                checkAndRequestPermission()
-            }
-        }
-        layout.addView(permissionButton)
-
-        setContentView(layout)
         
-        updateStatus()
+        // This is the "Magic Connection": It loads the XML layout
+        setContentView(R.layout.activity_main)
+
+        // Find the views by their ID (defined in activity_main.xml)
+        statusText = findViewById(R.id.statusText)
+        permissionButton = findViewById(R.id.permissionButton)
+
+        permissionButton.setOnClickListener {
+            checkAndRequestPermission()
+        }
+        
+        updateStatusUI()
     }
 
     private fun checkAndRequestPermission() {
@@ -60,15 +53,23 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun updateStatus() {
+    private fun updateStatusUI() {
         val isGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-        statusTextView.text = if (isGranted) "Permission: GRANTED ✅" else "Permission: REQUIRED ❌"
+        
+        if (isGranted) {
+            statusText.text = "Permission: GRANTED ✅"
+            permissionButton.isEnabled = false
+            permissionButton.text = "Permission already granted!"
+        } else {
+            statusText.text = "Permission: REQUIRED ❌"
+            permissionButton.isEnabled = true
+        }
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == RECORD_AUDIO_REQUEST_CODE) {
-            updateStatus()
+            updateStatusUI()
         }
     }
 }

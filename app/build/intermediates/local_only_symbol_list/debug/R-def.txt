@@ -1,7 +1,28 @@
 R_DEF: Internal format may change without notice
 local
+color background_black
+color black
+color gray_text
+color whisper_accent
+color whisper_primary
+color white
+color white_high_emphasis
+color white_medium_emphasis
+dimen keyboard_height
+drawable bg_circle_button
 drawable ic_launcher_background
 drawable ic_launcher_foreground
+drawable ic_mic
+id instructionText
+id keyboardStatus
+id keyboard_root
+id micButton
+id permissionButton
+id processingLoader
+id statusText
+id titleText
+layout activity_main
+layout keyboard_layout
 mipmap ic_launcher
 mipmap ic_launcher_round
 string app_name

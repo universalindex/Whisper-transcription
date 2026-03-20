@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="background_black">#FF121212</color>
+    <color name="black">#FF000000</color>
+    <color name="gray_text">#99FFFFFF</color>
+    <color name="whisper_accent">#80DEEA</color>
+    <color name="whisper_primary">#FF6200EE</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="white_high_emphasis">#DEFFFFFF</color>
+    <color name="white_medium_emphasis">#B3FFFFFF</color>
+    <dimen name="keyboard_height">320dp</dimen>
     <string name="app_name">WhisperKey</string>
     <string name="ime_name">WhisperKey Voice Keyboard</string>
     <string name="subtype_voice">Voice</string>

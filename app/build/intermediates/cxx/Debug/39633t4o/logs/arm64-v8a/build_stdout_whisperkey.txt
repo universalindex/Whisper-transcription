@@ -1,3 +1,2 @@
 ninja: Entering directory `C:\Users\Noah\StudioProjects\Whisper-transcription\app\.cxx\Debug\39633t4o\arm64-v8a'
-[1/2] Building CXX object CMakeFiles/whisperkey.dir/whisper-jni.cpp.o
-[2/2] Linking CXX shared library C:\Users\Noah\StudioProjects\Whisper-transcription\app\build\intermediates\cxx\Debug\39633t4o\obj\arm64-v8a\libwhisperkey.so
+ninja: no work to do.
